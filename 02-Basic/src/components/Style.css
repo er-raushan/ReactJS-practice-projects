@@ -1,0 +1,28 @@
+*{
+    color:red;
+}
+body{
+    height: 100%;
+    background-color:grey;
+    width: 100%;
+}
+
+div{
+    color:green;
+}
+.parent{
+    height: 250px;
+    width: 200px;
+    background-color: greenyellow;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    padding: 5px;
+}
+img{
+    height: 70px;
+    width: 70px;
+    border-radius: 50%;
+
+}

@@ -1,0 +1,10 @@
+.rj{
+    color:red;
+    height: 100px;
+    font-size: larger;
+    width: 300px;
+    background-color: grey;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
