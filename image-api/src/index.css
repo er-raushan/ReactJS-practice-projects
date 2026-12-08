@@ -1,0 +1,25 @@
+
+*{
+  margin: 0;
+  padding: 0;
+}
+.parent{
+  height: 100%;
+  background-color: gray;
+}
+
+button{
+  padding: 20px 100px;
+  border-radius: 15px;
+  /* outline: none; */
+  border: none;
+}
+
+.allimg{
+  padding: 5px;
+  display: flex;
+  justify-content: start;
+  flex-wrap: wrap;
+  gap: 5px;
+  height: 100%;
+}
