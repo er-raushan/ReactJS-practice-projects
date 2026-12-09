@@ -8,8 +8,8 @@ const RightContent = (props) => {
   return (
     <div className="contentParent h-full w-2/3 flex gap-5 overflow-x-scroll overflow-hidden">
 
-        {props.data.map((ele)=>{
-            return <Cards data={ele}/>
+        {props.data.map((ele,id)=>{
+            return <Cards key={id} data={ele} id={id}/>
         })}
 
 

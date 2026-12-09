@@ -15,7 +15,7 @@ const Cards = ({data}) => {
     >
       <div className="w-full h-full flex flex-col p-6 justify-between">
         <div className="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center text-xl font-medium ">
-          1
+          {data.id}
         </div>
 
         <div className="flex flex-col gap-12">
