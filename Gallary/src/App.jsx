@@ -1,40 +1,62 @@
-import axios, { all } from 'axios'
-import React, { useState } from 'react'
-
-
-
+import React, { useEffect, useState } from "react";
+import axios from "axios";
 
 const App = () => {
-  const [alldata, setalldata] = useState([])
+  const [Gal, setGal] = useState([]);
+  const [index, setindex] = useState(2);
 
-  const Alldata=async ()=>{
-    let response= await axios.get('https://picsum.photos/v2/list?page=2&limit=100');
-    setalldata(()=> response.data)
+  let allimgData = async () => {
+    let response = await axios.get(
+      `https://picsum.photos/v2/list?page=${index}&limit=12`,
+    );
+    console.log(response.data);
+    setGal(() => response.data);
+  };
 
-  }
-    const data2= ()=>{
-    console.log(alldata[5])
-  }
+  useEffect(() => {
+    allimgData();
+  }, [index]);
+
+  let userData = "Loading ...";
+
+  return (
+    <div className="h-screen w-full bg-black py-2 flex flex-col justify-around">
+
+      <div className="w-full flex flex-wrap justify-between px-2">
+        {
+          (userData = Gal.map((ele, idx) => {
+            return (
+              <a key={idx} href={ele.url} target="_blank">
+                <div>
+
+                  <div className="h-49 w-88 rounded-lg overflow-hidden">
+                    <img
+                      className="h-full w-full object-cover"
+                      src={ele.download_url}
+                      alt=""
+                    />
+                  </div>
+                  <h3 className='w-full font-semibold text-lg text-center tracking-wider py-1 text-white'>{ele.author}</h3>
 
 
+                </div>
+              </a>
+            );
+          }))
+        }
+      </div>
 
+      <div className="w-full flex justify-center items-center">
+        <button className='bg-yellow-300 px-5 py-1 text-black font-bold rounded-lg'
+        
+        onClick={()=>{setindex(index-1)}} style={{opacity:index===1?0.5:1}}>Prev</button>
+        <div className="mx-5 text-white">Page-{index}</div>
 
-
-  return ( <div className='h-100% bg-black text-white'>
-   <div className='flex justify-center item-center'><button className='bg-gray-700 px-10 py-4 rounded-xl m-2 font-bold' onClick={Alldata}>Get Gallary</button></div> 
-    <div className='h-100% w-full flex flex-wrap gap-5'>
-
-
-      {alldata.map((ele,idx)=>{
-        return <img key={idx} className='h-100' src={ele.download_url} alt="" />
-
-      })}
-
-
+        <button className='bg-yellow-300 px-5 py-1 text-black font-bold rounded-lg'
+        onClick={()=>{setindex(index+1)}}>Next</button>
+      </div>
     </div>
+  );
+};
 
-  </div>
-  )
-}
-
-export default App
+export default App;
