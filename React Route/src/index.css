@@ -1,0 +1,48 @@
+*{
+  padding: 0;
+  margin: 0;
+  color: white;
+}
+
+body{
+  background-color: black;
+  color: white;
+}
+
+h1{
+  position: absolute;
+  top: 50%;
+  left: 50%; 
+  transform: translate(-50%, -50%);
+  text-decoration: underline;
+  font-size: 50px;
+  white-space: nowrap;
+}
+.Nav{
+  background-color: rgb(38, 116, 116);
+  padding: 5px 50px;
+  display: flex;
+  justify-content: space-between;
+  height: 50px;
+  font-size: 25px;
+  align-items: center;
+
+}
+.Nav div{
+  display: flex;
+  gap:40px;
+}
+
+.footer{
+  background-color: rgb(32, 73, 73);
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 30px 0px;
+}
+.footer h3{
+  font-size: 30px;
+  
+}
